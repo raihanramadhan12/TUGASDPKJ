@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Java Fundamental - Materi Lengkap</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 15px 60px;
+    font-size: 14px;
+  }
+  h1, h2, h3, h4 {
+    color: #212529;
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.2em;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 6px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin-top: 1em;
+    margin-bottom: 0.3em;
+    color: #0056b3;
+  }
+  p {
+    margin-bottom: 0.8em;
+  }
+  nav#toc {
+    background: #007bff;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav#toc h2 {
+    margin: 0 0 0.5em 0;
+    font-size: 1.2rem;
+    color: white;
+  }
+  nav#toc ul {
+    list-style: none;
+    padding-left: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 13px;
+  }
+  nav#toc ul li {
+    margin-bottom: 4px;
+  }
+  nav#toc ul li a {
+    color: #cce5ff;
+    text-decoration: none;
+  }
+  nav#toc ul li a:hover {
+    text-decoration: underline;
+  }
+  pre {
+    background: #212529;
+    color: #f8f9fa;
+    padding: 10px 12px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-size: 13px;
+  }
+  code {
+    font-family: 'Courier New', Courier, monospace;
+  }
+  /* Responsive */
+  @media (max-width: 400px) {
+    body {
+      padding: 10px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+<nav id="toc" aria-label="Daftar Isi">
+  <h2>Daftar Isi</h2>
+  <ul>
+    <li><a href="#pendahuluan">1. Pendahuluan</a></li>
+    <li><a href="#dasar">2. Dasar-Dasar Pemrograman Java</a></li>
+    <li><a href="#oop">3. Pemrograman Berorientasi Objek (OOP)</a></li>
+    <li><a href="#memory_exception">4. Pengelolaan Memori dan Exception Handling</a></li>
+    <li><a href="#koleksi">5. Koleksi dan Struktur Data</a></li>
+    <li><a href="#io">6. Input dan Output (I/O)</a></li>
+    <li><a href="#multithreading">7. Pemrograman Multithreading</a></li>
+    <li><a href="#jaringan">8. Java dan Jaringan</a></li>
+    <li><a href="#gui">9. Pengembangan Aplikasi GUI dengan Java</a></li>
+    <li><a href="#kesimpulan">10. Kesimpulan dan Langkah Selanjutnya</a></li>
+    <li><a href="#lampiran">Lampiran</a></li>
+  </ul>
+</nav>
+
+<main>
+  <article>
+    <section id="pendahuluan">
+      <h1>1. Pendahuluan</h1>
+      <h2>1.1 Apa itu Java?</h2>
+      <p>Java adalah bahasa pemrograman berorientasi objek yang dirancang untuk menjadi platform-independen, artinya program Java dapat dijalankan di berbagai perangkat dan sistem operasi tanpa perubahan kode sumber.</p>
+      
+      <h2>1.2 Sejarah dan Evolusi Java</h2>
+      <p>Java dikembangkan oleh James Gosling dan tim di Sun Microsystems pada tahun 1995. Tujuan awalnya adalah untuk perangkat elektronik konsumen, namun cepat berkembang menjadi bahasa pemrograman umum yang digunakan secara luas di industri perangkat lunak.</p>
+      
+      <h2>1.3 Fitur Utama Java</h2>
+      <ul>
+        <li>Platform independent (dengan JVM)</li>
+        <li>Berorientasi objek</li>
+        <li>Memiliki manajemen memori otomatis (Garbage Collection)</li>
+        <li>Kaya akan pustaka standar</li>
+        <li>Mendukung pemrograman multithreading</li>
+      </ul>
+
+      <h2>1.4 Instalasi dan Konfigurasi Lingkungan Pengembangan</h2>
+      <p>Untuk mulai menggunakan Java, Anda perlu menginstal Java Development Kit (JDK) terbaru dari laman resmi Oracle atau OpenJDK. Kemudian, atur variabel lingkungan <code>JAVA_HOME</code> dan tambahkan <code>bin</code> directory ke <code>PATH</code> agar dapat menjalankan perintah <code>javac</code> dan <code>java</code> dari terminal.</p>
+    </section>
+
+    <section id="dasar">
+      <h1>2. Dasar-Dasar Pemrograman Java</h1>
+      <h2>2.1 Struktur Program Java</h2>
+      <p>Program Java terdiri dari kelas-kelas yang memiliki metode. Semua kode harus berada di dalam kelas. Contoh program sederhana:</p>
+      <pre><code>public class HelloWorld {
+  public static void main(String[] args) {
+    System.out.println("Hello, World!");
+  }
+}
+</code></pre>
+
+      <h2>2.2 Tipe Data dan Variabel</h2>
+      <p>Java memiliki tipe data primitif seperti <code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>, serta tipe referensi untuk objek. Variabel harus dideklarasikan dengan tipe tertentu.</p>
+      <pre><code>int angka = 10;
+double pi = 3.14;
+char huruf = 'A';
+boolean benar = true;
+</code></pre>
+
+      <h2>2.3 Operator dalam Java</h2>
+      <p>Operator adalah simbol atau kata kunci yang melakukan operasi pada satu atau lebih operand. Contoh operator aritmatika: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>.</p>
+
+      <h2>2.4 Kontrol Alur</h2>
+      <h3>2.4.1 Pernyataan If</h3>
+      <pre><code>if (nilai >= 60) {
+  System.out.println("Lulus");
+} else {
+  System.out.println("Tidak Lulus");
+}
+</code></pre>
+
+      <h3>2.4.2 Pernyataan Switch</h3>
+      <pre><code>int hari = 3;
+switch (hari) {
+  case 1:
+    System.out.println("Senin");
+    break;
+  case 2:
+    System.out.println("Selasa");
+    break;
+  default:
+    System.out.println("Hari lain");
+}
+</code></pre>
+
+      <h3>2.4.3 Looping (for, while, do-while)</h3>
+      <p><strong>For loop:</strong></p>
+      <pre><code>for (int i = 0; i &lt; 5; i++) {
+  System.out.println(i);
+}
+</code></pre>
+      <p><strong>While loop:</strong></p>
+      <pre><code>int i = 0;
+while (i &lt; 5) {
+  System.out.println(i);
+  i++;
+}
+</code></pre>
+      <p><strong>Do-while loop:</strong></p>
+      <pre><code>int i = 0;
+do {
+  System.out.println(i);
+  i++;
+} while (i &lt; 5);
+</code></pre>
+    </section>
+
+    <section id="oop">
+      <h1>3. Pemrograman Berorientasi Objek (OOP)</h1>
+      <h2>3.1 Konsep Dasar OOP</h2>
+      <p>OOP adalah paradigma pemrograman yang memodelkan dunia nyata sebagai objek yang memiliki atribut dan perilaku.</p>
+
+      <h2>3.2 Kelas dan Objek</h2>
+      <p>Kelas adalah blueprint, sedangkan objek adalah instance dari kelas tersebut.</p>
+      <pre><code>public class Mobil {
+  String warna;
+  void maju() {
+    System.out.println("Mobil maju");
+  }
+}
+
+Mobil mobilSaya = new Mobil();
+mobilSaya.warna = "Merah";
+mobilSaya.maju();
+</code></pre>
+
+      <h2>3.3 Enkapsulasi</h2>
+      <p>Enkapsulasi menyembunyikan detail implementasi internal dan hanya menampilkan apa yang diperlukan melalui metode publik (getter dan setter).</p>
+      <pre><code>public class Person {
+  private String nama;
+
+  public String getNama() {
+    return nama;
+  }
+
+  public void setNama(String nama) {
+    this.nama = nama;
+  }
+}
+</code></pre>
+
+      <h2>3.4 Pewarisan</h2>
+      <p>Pewarisan memungkinkan kelas anak mewarisi atribut dan metode dari kelas induk.</p>
+      <pre><code>public class Hewan {
+  void suara() {
+    System.out.println("Suara hewan");
+  }
+}
+
+public class Anjing extends Hewan {
+  void suara() {
+    System.out.println("Guk guk");
+  }
+}
+</code></pre>
+
+      <h2>3.5 Polimorfisme</h2>
+      <p>Polimorfisme membuat objek dapat memiliki banyak bentuk, misalnya metode yang sama bisa berperilaku berbeda pada kelas berbeda.</p>
+
+      <h2>3.6 Antarmuka (Interface)</h2>
+      <p>Interface mendefinisikan kontrak yang harus dipenuhi kelas yang mengimplementasikannya.</p>
+      <pre><code>public interface Kendaraan {
+  void maju();
+}
+
+public class Sepeda implements Kendaraan {
+  public void maju() {
+    System.out.println("Sepeda maju");
+  }
+}
+</code></pre>
+    </section>
+
+    <section id="memory_exception">
+      <h1>4. Pengelolaan Memori dan Exception Handling</h1>
+      <h2>4.1 Memahami Garbage Collection</h2>
+      <p>Garbage Collector secara otomatis mengelola memori dengan membebaskan objek yang sudah tidak direferensikan lagi agar memori dapat digunakan kembali.</p>
+
+      <h2>4.2 Exception Handling</h2>
+      <h3>4.2.1 Try-Catch Block</h3>
+      <pre><code>try {
+  int a = 10 / 0;
+} catch (ArithmeticException e) {
+  System.out.println("Terjadi kesalahan: " + e.getMessage());
+}
+</code></pre>
+
+      <h3>4.2.2 Finally Block</h3>
+      <pre><code>try {
+  // kode yang mungkin memunculkan exception
+} catch(Exception e) {
+  // tangani exception
+} finally {
+  // kode ini selalu dieksekusi
+}
+</code></pre>
+
+      <h3>4.2.3 Membuat Exception Kustom</h3>
+      <pre><code>public class MyException extends Exception {
+  public MyException(String message) {
+    super(message);
+  }
+}
+</code></pre>
+    </section>
+
+    <section id="koleksi">
+      <h1>5. Koleksi dan Struktur Data</h1>
+      <h2>5.1 Array</h2>
+      <p>Array adalah struktur data yang menyimpan beberapa elemen dengan tipe yang sama dalam indeks berurutan.</p>
+      <pre><code>int[] angka = {1, 2, 3, 4, 5};
+System.out.println(angka[0]); // output: 1
+</code></pre>
+
+      <h2>5.2 Koleksi di Java</h2>
+      <h3>5.2.1 List</h3>
+      <pre><code>import java.util.ArrayList;
+ArrayList&lt;String&gt; list = new ArrayList&lt;&gt;();
+list.add("apel");
+list.add("pisang");
+System.out.println(list.get(1)); // pisang
+</code></pre>
+
+      <h3>5.2.2 Set</h3>
+      <pre><code>import java.util.HashSet;
+HashSet&lt;String&gt; set = new HashSet&lt;&gt;();
+set.add("apel");
+set.add("apel"); // duplicate ignored
+System.out.println(set.size()); // 1
+</code></pre>
+
+      <h3>5.2.3 Map</h3>
+      <pre><code>import java.util.HashMap;
+HashMap&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+map.put("apel", 10);
+map.put("pisang", 5);
+System.out.println(map.get("apel")); // 10
+</code></pre>
+
+      <h2>5.3 Iterasi Koleksi</h2>
+      <pre><code>for (String buah : list) {
+  System.out.println(buah);
+}
+</code></pre>
+    </section>
+
+    <section id="io">
+      <h1>6. Input dan Output (I/O)</h1>
+      <h2>6.1 Stream dan File</h2>
+      <p>Java menggunakan konsep stream untuk membaca dan menulis data byte atau karakter ke file, jaringan, dan sumber lain.</p>
+
+      <h2>6.2 Membaca dan Menulis File</h2>
+      <pre><code>import java.io.*;
+
+try {
+  BufferedReader br = new BufferedReader(new FileReader("file.txt"));
+  String line;
+  while ((line = br.readLine()) != null) {
+    System.out.println(line);
+  }
+  br.close();
+} catch (IOException e) {
+  e.printStackTrace();
+}
+</code></pre>
+
+      <h2>6.3 Serialisasi Objek</h2>
+      <p>Serialisasi memungkinkan menyimpan objek ke dalam file dalam bentuk byte stream dan mendeserialisasi untuk membaca kembali.</p>
+      <pre><code>import java.io.*;
+
+public class Person implements Serializable {
+  private String nama;
+  // konstruktor, getter, setter
+}
+</code></pre>
+    </section>
+
+    <section id="multithreading">
+      <h1>7. Pemrograman Multithreading</h1>
+      <h2>7.1 Konsep Dasar Multithreading</h2>
+      <p>Multithreading memungkinkan program menjalankan beberapa alur eksekusi (thread) secara bersamaan untuk efisiensi.</p>
+
+      <h2>7.2 Membuat Thread</h2>
+      <pre><code>public class MyThread extends Thread {
+  public void run() {
+    System.out.println("Thread berjalan");
+  }
+}
+
+MyThread t = new MyThread();
+t.start();
+</code></pre>
+
+      <h2>7.3 Sinkronisasi Thread</h2>
+      <p>Sinkronisasi mencegah akses bersamaan ke resource bersama agar tidak terjadi inkonsistensi data.</p>
+      <pre><code>public synchronized void methodSinkron() {
+  // kode yang hanya boleh diakses 1 thread secara bersamaan
+}
+</code></pre>
+
+      <h2>7.4 Menggunakan Executor Framework</h2>
+      <pre><code>import java.util.concurrent.*;
+
+ExecutorService executor = Executors.newFixedThreadPool(2);
+executor.submit(() -> System.out.println("Tugas dijalankan"));
+executor.shutdown();
+</code></pre>
+    </section>
+
+    <section id="jaringan">
+      <h1>8. Java dan Jaringan</h1>
+      <h2>8.1 Konsep Dasar Jaringan</h2>
+      <p>Jaringan komputer memungkinkan pengiriman data antar perangkat melalui protokol tertentu.</p>
+
+      <h2>8.2 Membuat Aplikasi Jaringan Sederhana</h2>
+      <pre><code>import java.net.*;
+import java.io.*;
+
+ServerSocket server = new ServerSocket(1234);
+Socket client = server.accept();
+BufferedReader in = new BufferedReader(new InputStreamReader(client.getInputStream()));
+String pesan = in.readLine();
+System.out.println("Client: " + pesan);
+</code></pre>
+
+      <h2>8.3 Protokol HTTP dan Socket Programming</h2>
+      <p>Java dapat digunakan untuk membuat klien dan server HTTP sederhana serta komunikasi socket tingkat rendah untuk aplikasi jaringan.</p>
+    </section>
+
+    <section id="gui">
+      <h1>9. Pengembangan Aplikasi GUI dengan Java</h1>
+      <h2>9.1 Pengenalan Swing</h2>
+      <p>Swing adalah toolkit GUI di Java yang memungkinkan pembuatan tampilan antarmuka grafis.</p>
+
+      <h2>9.2 Membuat Antarmuka Pengguna</h2>
+      <pre><code>import javax.swing.*;
+
+public class HelloSwing {
+  public static void main(String[] args) {
+    JFrame frame = new JFrame("Contoh Swing");
+    JLabel label = new JLabel("Halo Swing!");
+    frame.add(label);
+    frame.setSize(300, 150);
+    frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    frame.setVisible(true);
+  }
+}
+</code></pre>
+
+      <h2>9.3 Event Handling</h2>
+      <pre><code>button.addActionListener(e -> {
+  System.out.println("Tombol ditekan");
+});
+</code></pre>
+    </section>
+
+    <section id="kesimpulan">
+      <h1>10. Kesimpulan dan Langkah Selanjutnya</h1>
+      <h2>10.1 Rangkuman Materi</h2>
+      <p>Materi Java fundamental mencakup konsep dasar pemrograman, OOP, manajemen memori, struktur data, I/O, multithreading, jaringan, dan GUI.</p>
+
+      <h2>10.2 Sumber Daya Tambahan</h2>
+      <ul>
+        <li>Oracle Java Documentation: https://docs.oracle.com/en/java/</li>
+        <li>Java Tutorials di https://www.javatpoint.com/</li>
+        <li>Belajar Java di https://www.learnjavaonline.org/</li>
+      </ul>
+
+      <h2>10.3 Proyek dan Latihan</h2>
+      <p>Coba buat aplikasi kecil seperti kalkulator, buku telpon sederhana, atau aplikasi catatan untuk latihan konsep yang dipelajari.</p>
+    </section>
+
+    <section id="lampiran">
+      <h1>Lampiran</h1>
+      <h2>A. Referensi</h2>
+      <p>Berbagai situs dokumentasi resmi dan buku pemrograman Java bisa digunakan sebagai referensi lanjutan.</p>
+      <h2>B. Glosarium Istilah</h2>
+      <ul>
+        <li><strong>JVM:</strong> Java Virtual Machine, mesin yang menjalankan bytecode Java.</li>
+        <li><strong>Class:</strong> Blueprint objek di Java.</li>
+        <li><strong>Object:</strong> Instance dari class.</li>
+        <li><strong>Garbage Collector:</strong> Pengelola memori otomatis di Java.</li>
+        <li><strong>Thread:</strong> Jalur eksekusi program yang independen.</li>
+      </ul>
+      <h2>C. Kode Sumber Contoh</h2>
+      <p>Semua contoh kode ada di dalam bab masing-masing, Anda dapat menyalin untuk percobaan.</p>
+    </section>
+
+  </article>
+</main>
+</body>
+</html>
+
